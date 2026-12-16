@@ -17,7 +17,29 @@ impl Store {
         self.0.values().cloned().collect()
     }
     pub fn save(&self, path: impl AsRef<Path>) -> io::Result<()> {
+        self.save_path(path.as_ref())
+    }
+
+    fn save_path(&self, path: &Path) -> io::Result<()> {
         let bytes = serde_json::to_vec(&self.list())?;
-        std::fs::write(path.as_ref(), bytes)
+        std::fs::write(path, bytes)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn snapshot_accepts_borrowed_and_owned_paths() {
+        let store = Store::default();
+        let dir = std::env::temp_dir().join(format!("lab-test-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join("jobs.json");
+        store.save(&path).unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), b"[]");
+        store.save(path.clone()).unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), b"[]");
+        std::fs::remove_file(path).unwrap();
+        std::fs::remove_dir(dir).unwrap();
     }
 }
