@@ -4,8 +4,9 @@ A job queue you can take apart one commit at a time. Start with six small crates
 
 In three alternating pairs, median cold test compilation went from **11.21 s to 9.90 s**. Test files fell from **315.57 MiB to 37.32 MiB**. Unchanged builds stayed at **47 ms**. Several techniques cost more than they saved on a project this small. [See the data and limitations](measurements/README.md).
 
-**Two routes through the lab**
+**Three routes through the lab**
 
+- **Read the story** — [Where did those 16 minutes go?](ARTICLE.md) traces our investigation from a 55 GiB build directory to a one-line Rust method that took over a minute to check.
 - **Five minutes:** compare test layouts with `./benchmarks/compare.sh 03-linker 04-matklad-pattern`, then run `./benchmarks/obligations.sh` to isolate compiler work without linking anything.
 - **Full walkthrough:** read [the experiments](GUIDE.md), inspect each diff and compare your measurements with [the recorded results](measurements/README.md). Every experiment has a tag and every buildable step from 00 through 15 has a raw measurement.
 
