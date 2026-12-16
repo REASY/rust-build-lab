@@ -20,3 +20,12 @@ tokio = { version = "=1.53.3", features = ["macros", "rt-multi-thread", "net", "
 tonic = "=0.14.6"
 tonic-health = "=0.14.6"
 tokio-stream = { version = "=0.1.18", features = ["net"] }
+
+# Keep line information in application code. Avoid dependency DWARF locally.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = 0
+
+# Test inherits dev. No change to release artifacts.
