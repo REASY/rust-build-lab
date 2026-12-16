@@ -34,7 +34,7 @@ git diff 03-linker 04-matklad-pattern -- crates/server
 ./benchmarks/compare.sh
 ```
 
-The first comparison runs A/B, B/A, A/B. The last command lists every local sample under `results/`. For a single run, use `python3 benchmarks/compare.py results/comparison.XXXXXX` with its actual directory name. To inspect the shipped data without compiling, run `python3 benchmarks/compare.py measurements/steps`.
+The first comparison runs A/B, B/A, A/B. Its median table uses the first requested revision as the baseline. If a name such as `HEAD` resolves to multiple commits, the report lists them separately. The last command lists every local sample under `results/`. For a single run, use `python3 benchmarks/compare.py results/comparison.XXXXXX` with its actual directory name. To inspect the shipped data without compiling, run `python3 benchmarks/compare.py measurements/steps`.
 
 Choose a scratch filesystem with at least 5 GiB free. For example, `TMPDIR=/path/to/scratch ./benchmarks/measure.sh HEAD`. Each sample gets fresh source and target directories. Cargo’s registry cache is shared. The script retains reports and removes only its own temporary checkout and artifacts. Your normal target directory is untouched. Run the driver without custom target triples, compiler caches or Cargo build-directory overrides for comparable native results.
 

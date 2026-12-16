@@ -26,7 +26,7 @@ Compare `01-measure` with `02-profiles`. The root manifest keeps line tables loc
 ```sh
 cargo build --locked -p lab-server --timings
 readelf -SW target/debug/lab-server | grep -E '\.(text|strtab|symtab|debug_info|debug_line) '
-nm --defined-only target/debug/lab-server | grep -c tonic
+nm -C --defined-only target/debug/lab-server | grep -c tonic
 du -h -d 1 target/debug
 ```
 
@@ -76,6 +76,17 @@ Step 10 is deliberately separate from the service. Run `./benchmarks/tagging.sh`
 # Optional diagnostic run, with an installed nightly:
 ./benchmarks/obligations.sh --profile
 ```
+
+Before measuring, check what still runs through the real application.
+
+```sh
+git diff 14-profile 15-erased-handlers -- crates/service/src/lib.rs
+cargo test --locked -p lab-service --lib tests::adapters_share_state -- --exact
+```
+
+Follow the receipt in [the service test](crates/service/src/lib.rs). The fixture calls `Application::start` and subscribes to events on the concrete application. It submits a job through `PublicApi`, checks the event, then verifies that the other three adapters can see the same receipt. The forwarding adapters only need `Handler`. The fixture still needs `Application::subscribe`.
+
+Try the same distinction in a test that counts calls or injects faults. Keep the counters and fault conditions on the wrapper, then change just the field it forwards to. Use `Box<dyn Handler>` for an owned handler or `Arc<dyn Handler>` when the fixture shares it. Check that the test still catches a call down the wrong path.
 
 The standalone case expands an eleven-level binary tree of distinct types using phantom markers. Eight adapters must prove a future that borrows the adapter across an await is Send. The two modes differ only in the type behind the Arc. This intentionally amplifies a compiler workload. No application requests execute. The metadata-only invocation avoids final machine code generation and linking. Six alternating pairs use the pinned compiler. Optional nightly profiles are separate from those measurements.
 
