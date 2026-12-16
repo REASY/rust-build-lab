@@ -1,5 +1,4 @@
-mod model;
-pub use model::*;
+pub use lab_protocol::*;
 use std::{collections::BTreeMap, io, path::Path};
 
 #[derive(Default)]

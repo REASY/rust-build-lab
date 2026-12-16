@@ -1,4 +1,4 @@
-use lab_storage::Job;
+use lab_protocol::Job;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let line = std::io::stdin()
         .lines()

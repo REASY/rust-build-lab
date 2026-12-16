@@ -320,7 +320,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 name = "lab-client"
 version = "0.1.0"
 dependencies = [
- "lab-storage",
+ "lab-protocol",
  "serde_json",
 ]
 
@@ -329,8 +329,16 @@ name = "lab-console"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "lab-protocol",
  "lab-service",
- "lab-storage",
+ "serde_json",
+]
+
+[[package]]
+name = "lab-protocol"
+version = "0.1.0"
+dependencies = [
+ "serde",
  "serde_json",
 ]
 
@@ -339,9 +347,7 @@ name = "lab-server"
 version = "0.1.0"
 dependencies = [
  "lab-service",
- "lab-storage",
  "lab-transport",
- "serde_json",
  "tokio",
  "tonic",
  "tonic-health",
@@ -361,7 +367,7 @@ dependencies = [
 name = "lab-storage"
 version = "0.1.0"
 dependencies = [
- "serde",
+ "lab-protocol",
  "serde_json",
 ]
 

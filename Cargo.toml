@@ -9,6 +9,7 @@ publish = false
 
 [workspace.dependencies]
 lab-storage = { path = "crates/storage" }
+lab-protocol = { path = "crates/protocol" }
 lab-service = { path = "crates/service" }
 lab-console = { path = "crates/console" }
 lab-transport = { path = "crates/transport" }

@@ -4,8 +4,8 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
+use lab_protocol::Job;
 use lab_service::Handler;
-use lab_storage::Job;
 use std::sync::Arc;
 
 type Api = Arc<dyn Handler>;
