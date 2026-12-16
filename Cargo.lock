@@ -321,7 +321,6 @@ name = "lab-client"
 version = "0.1.0"
 dependencies = [
  "lab-protocol",
- "serde_json",
 ]
 
 [[package]]
@@ -368,7 +367,6 @@ name = "lab-storage"
 version = "0.1.0"
 dependencies = [
  "lab-protocol",
- "serde_json",
 ]
 
 [[package]]

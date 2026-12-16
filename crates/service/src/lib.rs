@@ -77,7 +77,7 @@ adapter!(WorkerApi);
 adapter!(ReplayApi);
 
 pub fn decode_job(text: &str) -> serde_json::Result<Job> {
-    serde_json::from_slice(text.as_bytes())
+    Job::decode(text.as_bytes())
 }
 
 #[cfg(test)]

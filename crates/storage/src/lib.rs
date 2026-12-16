@@ -21,7 +21,7 @@ impl Store {
     }
 
     fn save_path(&self, path: &Path) -> io::Result<()> {
-        let bytes = serde_json::to_vec(&self.list())?;
+        let bytes = Receipt::encode_list(&self.list())?;
         std::fs::write(path, bytes)
     }
 }
