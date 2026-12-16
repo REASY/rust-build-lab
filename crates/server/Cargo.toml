@@ -17,3 +17,8 @@ tonic.workspace = true
 [[test]]
 name = "integration"
 path = "tests/main.rs"
+
+[[bin]]
+name = "lab-server"
+path = "src/main.rs"
+test = false

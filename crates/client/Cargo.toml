@@ -7,3 +7,8 @@ publish.workspace = true
 [dependencies]
 lab-storage.workspace = true
 serde_json.workspace = true
+
+[[bin]]
+name = "lab-client"
+path = "src/main.rs"
+test = false
