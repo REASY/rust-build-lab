@@ -1,0 +1,9 @@
+[package]
+name = "lab-client"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+lab-storage.workspace = true
+serde_json.workspace = true
