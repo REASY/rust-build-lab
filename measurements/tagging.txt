@@ -1,6 +1,8 @@
 internal: {"kind":"group","commands":[{"kind":"start","id":1,"labels":[]},{"kind":"cancel","id":1}]}
 2036736 bytes
-.text                 491651   196240
+.text          491651 bytes
+.strtab        340100 bytes
 external: {"group":{"commands":[{"start":{"id":1,"labels":[]}},{"cancel":{"id":1}}]}}
 1859168 bytes
-.text                 432739   177856
+.text          432739 bytes
+.strtab        263650 bytes

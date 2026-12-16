@@ -9,5 +9,17 @@ for mode in internal external; do
   printf '%s: ' "$mode"
   "$binary"
   stat -c '%s bytes' "$binary"
-  size -A "$binary" | awk '$1==".text" || $1==".strtab"'
+  readelf -SW "$binary" | python3 -c '
+import sys
+missing = {".text", ".strtab"}
+for line in sys.stdin:
+    if "]" not in line:
+        continue
+    cols = line.split("]", 1)[1].split()
+    if len(cols) >= 5 and cols[0] in {".text", ".strtab"}:
+        missing.discard(cols[0])
+        print(f"{cols[0]:<10s} {int(cols[4], 16):>10d} bytes")
+if missing:
+    sys.exit(f"missing ELF sections: {sorted(missing)}")
+'
 done

@@ -35,9 +35,13 @@ impl Handler for Application {
         42
     }
 }
+#[cfg(all(concrete, erased))]
+compile_error!("choose only one of --cfg concrete or --cfg erased");
+#[cfg(not(any(concrete, erased)))]
+compile_error!("pass --cfg concrete or --cfg erased");
 #[cfg(erased)]
 type Inner = dyn Handler;
-#[cfg(not(erased))]
+#[cfg(concrete)]
 type Inner = Application;
 
 fn assert_send(_: impl Future<Output = usize> + Send) {}

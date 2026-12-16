@@ -33,7 +33,7 @@ def edit(path: Path, before: str, after: str) -> str:
     return original
 
 
-def run(ref: str, destination: Path, scratch: Path) -> None:
+def run(ref: str, destination: Path, scratch: Path, sample_index: int) -> None:
     revision = output(
         "git", "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"
     )
@@ -46,6 +46,7 @@ def run(ref: str, destination: Path, scratch: Path) -> None:
     env.pop("CARGO_BUILD_BUILD_DIR", None)
     data = {
         "ref": ref,
+        "sample_index": sample_index,
         "revision": revision,
         "rustc": output("rustc", "-Vv", cwd=src),
         "cargo": output("cargo", "-V", cwd=src),
@@ -128,12 +129,15 @@ def run(ref: str, destination: Path, scratch: Path) -> None:
         server_bytes=server.stat().st_size,
         rlib_bytes=sum(f.stat().st_size for f in debug.rglob("*.rlib")),
     )
-    sections = output("size", "-A", str(server))
-    data["sections"] = {
-        line.split()[0]: int(line.split()[1])
-        for line in sections.splitlines()
-        if line.startswith(".")
-    }
+    sections = output("readelf", "-SW", str(server))
+    parsed_sections: dict[str, int] = {}
+    for line in sections.splitlines():
+        if "]" not in line:
+            continue
+        cols = line.split("]", 1)[1].split()
+        if len(cols) >= 5 and cols[0].startswith("."):
+            parsed_sections[cols[0]] = int(cols[4], 16)
+    data["sections"] = parsed_sections
     data["symbols"] = len(output("nm", "--defined-only", str(server)).splitlines())
     start = time.perf_counter()
     result = subprocess.run(
@@ -190,12 +194,14 @@ def main() -> None:
         parser.error("--repeat must be positive")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    sample_index = 0
     for i in range(args.repeat):
         for ref in args.refs if i % 2 == 0 else reversed(args.refs):
             dest = Path(tempfile.mkdtemp(prefix="sample-", dir=out))
             print(f"Measuring {ref} in {dest}", flush=True)
             with tempfile.TemporaryDirectory(prefix="rust-build-lab-") as tmp:
-                run(ref, dest, Path(tmp))
+                run(ref, dest, Path(tmp), sample_index)
+            sample_index += 1
 
 
 if __name__ == "__main__":
