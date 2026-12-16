@@ -4,7 +4,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .lines()
         .next()
         .ok_or("expected one job")??;
-    let job: Job = serde_json::from_str(&line)?;
+    let job: Job = serde_json::from_slice(line.as_bytes())?;
     println!("{}", serde_json::to_string(&job)?);
     Ok(())
 }
