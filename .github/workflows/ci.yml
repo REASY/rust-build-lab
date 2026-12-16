@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install native build tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mold time binutils jq
+
+      - name: Install pinned Rust toolchain
+        run: rustup show
+
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+
+      - name: Format and lint
+        run: |
+          cargo fmt --all -- --check
+          rustfmt --edition 2024 --check experiments/obligations.rs
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+
+      - name: Workspace tests
+        run: cargo test --locked --workspace --all-targets --all-features
+
+      - name: Standalone experiments and benchmark scripts
+        run: |
+          python3 benchmarks/test_compare.py
+          python3 benchmarks/compare.py measurements/steps
+          python3 benchmarks/compare.py measurements/paired
+          ./benchmarks/boundary.sh
+          ./benchmarks/tagging.sh
+          ./benchmarks/obligations.sh
