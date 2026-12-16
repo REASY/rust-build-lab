@@ -59,7 +59,7 @@ impl Handler for Application {
 
 macro_rules! adapter {
     ($name:ident) => {
-        pub struct $name(pub Arc<Application>);
+        pub struct $name(pub Arc<dyn Handler>);
         #[async_trait]
         impl Handler for $name {
             async fn submit(&self, job: Job) -> Receipt {
