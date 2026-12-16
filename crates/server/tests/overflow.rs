@@ -1,4 +1,4 @@
-mod support;
+use crate::support;
 #[tokio::test]
 async fn overflow_round_trip() {
     let job = r#"{"id":1,"task":{"kind":"sum","values":[9223372036854775807,1]},"labels":[]}"#;

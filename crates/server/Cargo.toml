@@ -3,6 +3,7 @@ name = "lab-server"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+autotests = false
 
 [dependencies]
 lab-storage.workspace = true
@@ -12,3 +13,7 @@ tokio.workspace = true
 serde_json.workspace = true
 tonic-health.workspace = true
 tonic.workspace = true
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"

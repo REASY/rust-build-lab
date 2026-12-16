@@ -1,4 +1,4 @@
-mod support;
+use crate::support;
 #[tokio::test]
 async fn batch_round_trip() {
     let job = r#"{"id":1,"task":{"kind":"batch","jobs":[{"id":2,"task":{"kind":"sum","values":[7]},"labels":[]}]},"labels":[]}"#;

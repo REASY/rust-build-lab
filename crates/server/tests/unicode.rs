@@ -1,4 +1,4 @@
-mod support;
+use crate::support;
 #[tokio::test]
 async fn unicode_round_trip() {
     let job = r#"{"id":1,"task":{"kind":"count","text":"λβ!"},"labels":[]}"#;

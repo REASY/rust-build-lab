@@ -1,4 +1,4 @@
-mod support;
+use crate::support;
 #[tokio::test]
 async fn sum_round_trip() {
     let job = r#"{"id":1,"task":{"kind":"sum","values":[4,5]},"labels":[]}"#;
