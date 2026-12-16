@@ -5,6 +5,7 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+lab-task.workspace = true
 lab-storage.workspace = true
 tokio.workspace = true
 async-trait.workspace = true

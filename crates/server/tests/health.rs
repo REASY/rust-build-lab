@@ -4,7 +4,7 @@ async fn grpc_health() {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     let (tx, rx) = tokio::sync::oneshot::channel();
-    let server = tokio::spawn(lab_transport::health(listener, async move {
+    let server = lab_task::spawn(lab_transport::health(listener, async move {
         let _ = rx.await;
     }));
     let channel = tonic::transport::Endpoint::from_shared(format!("http://{addr}"))

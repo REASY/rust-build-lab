@@ -6,6 +6,7 @@ publish.workspace = true
 autotests = false
 
 [dependencies]
+lab-task.workspace = true
 lab-service.workspace = true
 lab-transport.workspace = true
 tokio.workspace = true

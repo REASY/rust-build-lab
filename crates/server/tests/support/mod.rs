@@ -8,7 +8,7 @@ pub async fn round_trip(body: &str) -> (String, String) {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     let (tx, rx) = tokio::sync::oneshot::channel();
-    let server = tokio::spawn(lab_transport::http(
+    let server = lab_task::spawn(lab_transport::http(
         listener,
         Arc::new(PublicApi(Application::start())),
         async move {

@@ -11,6 +11,7 @@ publish = false
 lab-storage = { path = "crates/storage" }
 lab-protocol = { path = "crates/protocol" }
 lab-service = { path = "crates/service" }
+lab-task = { path = "crates/task" }
 lab-console = { path = "crates/console" }
 lab-transport = { path = "crates/transport" }
 axum = "=0.8.9"

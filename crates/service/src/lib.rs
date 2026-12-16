@@ -28,7 +28,7 @@ impl Application {
             queue,
         });
         let weak = Arc::downgrade(&app);
-        tokio::spawn(async move {
+        lab_task::spawn(async move {
             while let Some(req) = requests.recv().await {
                 let Some(app) = weak.upgrade() else { break };
                 let receipt = app.store.lock().await.submit(req.job);

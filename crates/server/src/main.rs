@@ -9,10 +9,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (tx, rx) = tokio::sync::watch::channel(false);
     let mut a = rx.clone();
     let mut b = rx;
-    let api = tokio::spawn(lab_transport::http(http, handler, async move {
+    let api = lab_task::spawn(lab_transport::http(http, handler, async move {
         let _ = a.changed().await;
     }));
-    let grpc = tokio::spawn(lab_transport::health(health, async move {
+    let grpc = lab_task::spawn(lab_transport::health(health, async move {
         let _ = b.changed().await;
     }));
     eprintln!("HTTP 127.0.0.1:8080, gRPC health 127.0.0.1:8081");
