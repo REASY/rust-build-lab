@@ -6,13 +6,13 @@ In three alternating pairs, median cold test compilation went from **11.21 s to 
 
 **Three routes through the lab**
 
-- **Read the story** — [Where did those 16 minutes go?](ARTICLE.md) traces our investigation from a 55 GiB build directory to a one-line Rust method that took over a minute to check.
+- **Read the story** — [Where did those 16 minutes go?](ARTICLE.md) follows my investigation from a 55 GiB build directory to a one-line Rust method. [Inspect the measurements and reproduction scripts](article-evidence/README.md).
 - **Five minutes:** compare test layouts with `./benchmarks/compare.sh 03-linker 04-matklad-pattern`, then run `./benchmarks/obligations.sh` to isolate compiler work without linking anything.
 - **Full walkthrough:** read [the experiments](GUIDE.md), inspect each diff and compare your measurements with [the recorded results](measurements/README.md). Every experiment has a tag and every buildable step from 00 through 15 has a raw measurement.
 
 ## Requirements
 
-Use Linux x86-64 with rustup, Git, Bash, a C toolchain, mold with zstd support, GNU time at `/usr/bin/time`, GNU coreutils, binutils, jq, and Python 3.12 or newer. The workspace pins Rust 1.100.1 and includes its Cargo lockfile. Python uses only the standard library. Optional query tracing uses a separate nightly. No database, containers, protobuf compiler, or cloud account is required.
+Use Linux x86-64 with rustup, Git, Bash, a C toolchain, mold with zstd support, GNU time at `/usr/bin/time`, GNU coreutils, binutils, jq, and Python 3.12 or newer. The workspace pins Rust 1.100.1 and includes its Cargo lockfile. The lab benchmarks use only the Python standard library. The optional [Wakeframe source count](article-evidence/README.md#how-much-of-wakeframe-was-test-code) has its own prerequisites. Optional query tracing uses a separate nightly. No database, containers, protobuf compiler, or cloud account is required.
 
 On a Debian-family host with rustup and Python already installed:
 

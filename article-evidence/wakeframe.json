@@ -1,0 +1,225 @@
+{
+  "scope": "Selected fields from historical Wakeframe records. Excludes the original supervisor compiler replay and self-profile, for which only the article figures were available.",
+  "elf_comparison": {
+    "source": "build-optimization-20261208/comparison.json",
+    "source_sha256": "c7414bc744c14af2ac78c14011bad3fb85391197e93250ada98d6731ab9ac900",
+    "target": "wakeframe-supervisor-service/lib/wakeframe_supervisor_service/test",
+    "snapshots": {
+      "baseline": {
+        "bytes": 706320208,
+        "sections": {
+          ".text": 184819310,
+          ".strtab": 388144982,
+          ".symtab": 31374144
+        },
+        "hash_matches_record": true,
+        "sha256": "76153ce66ff5af64f48ab8b31422268296a1ac3c7fccea86ca99e1e752c45940",
+        "function_symbols": 702603,
+        "longest_function_name": 1689,
+        "symbol_names_containing": {
+          "serve_with_incoming_shutdown": 1740,
+          "tonic": 93655,
+          "serde_json": 257283
+        },
+        "features": [
+          "browser-reply-fixtures",
+          "mcp-fixtures",
+          "test-support"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": "line-tables-only",
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": true
+        },
+        "test_executables": 149,
+        "summed_test_executable_bytes": 15702787400
+      },
+      "warm": {
+        "bytes": 569533448,
+        "sections": {
+          ".text": 165216814,
+          ".strtab": 284181703,
+          ".symtab": 28686288
+        },
+        "hash_matches_record": true,
+        "sha256": "36a302cdc671cbe884cdd2de3110e768bf25de260b5f8082c6b86c985cb41d32",
+        "function_symbols": 610593,
+        "longest_function_name": 1266,
+        "symbol_names_containing": {
+          "serve_with_incoming_shutdown": 46,
+          "tonic": 10594,
+          "serde_json": 257311
+        },
+        "features": [
+          "browser-reply-fixtures",
+          "mcp-fixtures",
+          "test-support"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": "line-tables-only",
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": true
+        },
+        "test_executables": 140,
+        "summed_test_executable_bytes": 14863871864
+      }
+    },
+    "recorder": {
+      "release": {
+        "bytes": 3053591849,
+        "executable_bytes": 123098704,
+        "time": "elapsed=132.35 user=930.37 sys=27.84 maxrss_kib=3574268 status=0",
+        "binary_sha256": "2b54e32e560488f2758e387db001202f1834b2d4084d0fd0ef7f413439f8eb40",
+        "compiled_crates": 203
+      },
+      "verification-tool": {
+        "bytes": 1237453831,
+        "executable_bytes": 5636248,
+        "time": "elapsed=109.90 user=677.87 sys=17.61 maxrss_kib=2570920 status=0",
+        "binary_sha256": "838d99df439e00bb453b28e8978cb4bad5208d06ef29cf88dabbf423fcbff8d2",
+        "compiled_crates": 203
+      }
+    }
+  },
+  "cargo_timeline": {
+    "Build start": "2026-12-16T04:01:41.50989297Z",
+    "Profile": "test",
+    "Fresh units": "339",
+    "Dirty units": "464",
+    "Total units": "803",
+    "Max concurrency": "34 (jobs=32 ncpu=32)",
+    "Total time": "1380.0s (22m 60.0s)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)<br>Host: x86_64-unknown-linux-gnu<br>Target: x86_64-unknown-linux-gnu",
+    "source": "cargo-timing-20261216T040141509Z-f93204fca96895f5.html",
+    "source_sha256": "6edc12a20a15db1c20df2b37c42deb5b6266fdf4f9b0918f3dc31566ad9856ba",
+    "units_by_finish_time": [
+      {
+        "name": "wakeframe-supervisor-service",
+        "target": " wakeframe_supervisor_service \"lib\" (test)",
+        "features": [
+          "browser-reply-fixtures",
+          "mcp-fixtures",
+          "test-support"
+        ],
+        "start": 325.16,
+        "duration": 1054.83
+      },
+      {
+        "name": "wakeframe-supervisor-core",
+        "target": " wakeframe_supervisor_core \"lib\" (test)",
+        "features": [
+          "mcp-fixtures",
+          "storage-fixtures"
+        ],
+        "start": 275.62,
+        "duration": 479.34
+      },
+      {
+        "name": "wakeframe-supervisor-tests",
+        "target": " socket_tests \"test\" (test)",
+        "features": [
+          "browser-reply-fixtures",
+          "mcp-fixtures"
+        ],
+        "start": 592.07,
+        "duration": 74.41
+      },
+      {
+        "name": "wakeframe-supervisor-service",
+        "target": " wakeframe-supervisor \"bin\" (test)",
+        "features": [
+          "browser-reply-fixtures",
+          "mcp-fixtures",
+          "test-support"
+        ],
+        "start": 592.07,
+        "duration": 1.82
+      },
+      {
+        "name": "wakeframe-supervisor-service",
+        "target": " oidc_provision \"example\" (test)",
+        "features": [
+          "browser-reply-fixtures",
+          "mcp-fixtures",
+          "test-support"
+        ],
+        "start": 592.07,
+        "duration": 1.79
+      }
+    ],
+    "gateway_lib_test": {
+      "name": "wakeframe-gateway",
+      "target": " wakeframe_gateway \"lib\" (test)",
+      "features": [
+        "browser-reply-fixtures",
+        "mcp-fixtures"
+      ],
+      "start": 125.92,
+      "duration": 338.59
+    }
+  },
+  "follow_up_replays": {
+    "base": "e6a003eb55ef02cda8daba0956714f86c3b1e7d4",
+    "patch": "1c52780f6",
+    "patch_sha256": "baa1c9a381a844c252476e5aadf7a134f472c8ee4db9bf63f5679dc07d3d72ff",
+    "assembled_command_exit_status": 1,
+    "wakeframe-supervisor-core": {
+      "before": {
+        "time_sha256": "d0432855432bb23f972a009b6041b29ce01904ed651e18a856cec33bad3ffc50",
+        "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_list_sha256": "0461f512b4899129ee3605f118f659b12fd7de4eb1a1ee21c68c393216d074a9",
+        "listed_tests": 1082,
+        "wall_s": 477.91,
+        "user_s": 474.99,
+        "max_rss_kib": 4506528,
+        "executable_bytes": 474812248,
+        "executable_sha256": "7ed26febd149eeb3f03b9534b60f96b5079eb1d6b749405c302b0a64bfe35a41"
+      },
+      "after": {
+        "time_sha256": "d5c57208862987242b49f4816af94bf18debb30e116e03153945de7dd8c77225",
+        "source_diff_sha256": "be9461069eddda63f1d57d11bdb4e0fd62bd5ad3b7888e461d6212667071ba0c",
+        "test_list_sha256": "0461f512b4899129ee3605f118f659b12fd7de4eb1a1ee21c68c393216d074a9",
+        "listed_tests": 1082,
+        "wall_s": 417.39,
+        "user_s": 412.52,
+        "max_rss_kib": 4457400,
+        "executable_bytes": 474812816,
+        "executable_sha256": "f4b78a0e36e3a739a7fbc86b76ca95c389e33ec3362de63beb8e5a52d5aebd2c",
+        "tests.log": "test result: ok. 1065 passed; 0 failed; 17 ignored; 0 measured; 0 filtered out; finished in 25.95s"
+      }
+    },
+    "wakeframe-gateway": {
+      "before": {
+        "time_sha256": "00801a6774a734c940c0eaa6723abe04b4b44ccbc5ba4e4d1eaef50ee52c35c1",
+        "source_diff_sha256": "be9461069eddda63f1d57d11bdb4e0fd62bd5ad3b7888e461d6212667071ba0c",
+        "test_list_sha256": "8ffdf26435974d045bdc1432472d91d99a47a850eeb00f0b020519f4d359f44d",
+        "listed_tests": 1020,
+        "wall_s": 316.0,
+        "user_s": 325.54,
+        "max_rss_kib": 5010864,
+        "executable_bytes": 542278848,
+        "executable_sha256": "94fdb640d547a0d8c9c026ff4d297db58f9ec68545c2e34cadb3cfee946f429b",
+        "full.log": "test result: FAILED. 922 passed; 1 failed; 97 ignored; 0 measured; 0 filtered out; finished in 21.28s",
+        "replay.log": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1019 filtered out; finished in 0.02s"
+      },
+      "after": {
+        "time_sha256": "a5423144d5771a4eae6df554b952aaaddf9d4dca746e19e7cfb06145943edfce",
+        "source_diff_sha256": "baa1c9a381a844c252476e5aadf7a134f472c8ee4db9bf63f5679dc07d3d72ff",
+        "test_list_sha256": "8ffdf26435974d045bdc1432472d91d99a47a850eeb00f0b020519f4d359f44d",
+        "listed_tests": 1020,
+        "wall_s": 278.59,
+        "user_s": 287.83,
+        "max_rss_kib": 5002772,
+        "executable_bytes": 542284752,
+        "executable_sha256": "cc7f37dc3eded6389ae4b7a3cac220a94b7c8ce4c56ef6617f9cbbf72bfca546",
+        "tests.log": "test result: FAILED. 922 passed; 1 failed; 97 ignored; 0 measured; 0 filtered out; finished in 22.50s",
+        "full.log": "test result: ok. 923 passed; 0 failed; 97 ignored; 0 measured; 0 filtered out; finished in 16.75s",
+        "replay.log": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1019 filtered out; finished in 0.01s"
+      }
+    }
+  }
+}
